@@ -72,7 +72,7 @@ def solve_pgd(capacity):
 def solve_slsqp(capacity):
     result = minimize(
         lambda x: objective(x) / 1000.0,
-        x0=project(DEMAND, capacity),
+        x0=np.zeros_like(DEMAND),
         jac=lambda x: gradient(x) / 1000.0,
         method="SLSQP",
         bounds=[(0, float(d)) for d in DEMAND],
