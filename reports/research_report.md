@@ -202,15 +202,17 @@ Each method was executed 30 times per scenario. Median execution time was used t
 
 #### Execution Time and Convergence
 
+
 | CPU capacity | PGD runtime (ms) | SLSQP runtime (ms) | PGD iterations | SLSQP iterations |
 |---|---:|---:|---:|---:|
-| 120 | 0.991 | 0.207 | 93 | 1 |
-| 110 | 29.985 | 1.204 | 82 | 11 |
-| 100 | 28.397 | 1.105 | 82 | 11 |
-| 90 | 28.414 | 1.082 | 82 | 11 |
-| 80 | 28.779 | 1.058 | 82 | 11 |
-| 60 | 29.054 | 1.055 | 82 | 11 |
-| 40 | 30.022 | 1.106 | 82 | 11 |
+| 120 | 1.767 | 1.607 | 93 | 19 |
+| 110 | 30.068 | 1.737 | 82 | 39 |
+| 100 | 28.271 | 1.614 | 82 | 38 |
+| 90 | 28.104 | 1.582 | 82 | 39 |
+| 80 | 28.389 | 1.124 | 82 | 26 |
+| 60 | 28.739 | 1.124 | 82 | 26 |
+| 40 | 29.196 | 1.139 | 82 | 25 |
+
 
 ![Algorithm runtime comparison](../results/algorithm_runtime.png)
 
