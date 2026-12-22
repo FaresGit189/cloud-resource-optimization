@@ -1,32 +1,177 @@
-# cloud-resource-optimization
-A numerical study of constrained optimization algorithms for cloud computing resource allocation.
 
-# Constrained Optimization for Cloud Resource Allocation
+# Priority-Aware Cloud Resource Optimization
+
+A reproducible numerical study of constrained CPU resource allocation in cloud computing environments.
 
 ## Overview
 
-This project investigates mathematical optimization methods for allocating limited computational resources among competing cloud applications.
+Cloud applications compete for limited computing resources. When aggregate demand exceeds available CPU capacity, a resource allocation mechanism must decide how to distribute those resources.
 
-## Research Question
+This project investigates a weighted quadratic optimization model that minimizes application-specific resource shortfalls while respecting capacity and demand constraints.
 
-How do constrained optimization algorithms compare in terms of convergence, solution quality, and constraint satisfaction when allocating limited CPU resources?
+The implementation uses **Projected Gradient Descent (PGD)** and independently validates its results against **SciPy SLSQP**.
 
-## Problem Description
+## Research Questions
 
-A cloud computing provider has a total capacity of 100 CPU units, while five applications collectively request 120 units.
+1. Can PGD reliably solve a constrained cloud CPU allocation problem?
+2. How does resource scarcity affect optimal allocation quality?
+3. How do application priorities influence resource distribution?
 
-The goal is to allocate available resources efficiently while minimizing weighted squared allocation shortfalls and respecting capacity constraints.
+## Mathematical Model
 
-## Methodology
+The optimization objective is:
 
-The study will involve:
+$$
+\min_x \sum_{i=1}^{n} w_i(d_i-x_i)^2
+$$
 
-1. Formulating a constrained mathematical optimization problem.
-2. Implementing numerical optimization algorithms in Python.
-3. Comparing algorithm performance across different workload scenarios.
-4. Analyzing convergence, allocation efficiency, and constraint satisfaction.
-5. Documenting results in a reproducible academic research report.
+Subject to:
 
-## Status
+$$
+0 \leq x_i \leq d_i
+$$
 
-Research design and mathematical formulation in progress.
+$$
+\sum_{i=1}^{n}x_i \leq C
+$$
+
+Where:
+
+- \(x_i\): CPU allocation to application \(i\)
+- \(d_i\): requested CPU resources
+- \(w_i\): application priority weight
+- \(C\): total available CPU capacity
+
+## Key Results
+
+The baseline experiment considers five applications requesting a combined 120 CPU units with 100 units available.
+
+**Optimal allocation:** `[24, 22, 19, 18, 17]`
+
+**Optimal objective value:** `120`
+
+The PGD solution closely agrees with the independent SciPy SLSQP solution.
+
+### 1. Optimization Convergence
+
+![PGD Convergence](results/pgd_convergence.png)
+
+### 2. Resource Scarcity
+
+![Capacity Comparison](results/workload_comparison.png)
+
+Across seven capacity scenarios, PGD and SciPy achieved matching objective values to four decimal places.
+
+### 3. Application Priorities
+
+![Priority Comparison](results/priority_comparison.png)
+
+Increasing an application's priority reduces its allocation shortfall while preserving the shared capacity constraint.
+
+## Repository Structure
+
+```text
+cloud-resource-optimization/
+├── src/
+│   └── optimizer.py
+├── experiments/
+│   ├── run_experiments.py
+│   ├── validate_optimizer.py
+│   ├── compare_workloads.py
+│   └── compare_priorities.py
+├── tests/
+│   └── test_optimizer.py
+├── results/
+│   ├── pgd_convergence.png
+│   ├── workload_comparison.png
+│   └── priority_comparison.png
+├── reports/
+│   └── research_report.md
+├── requirements.txt
+├── README.md
+└── LICENSE
+```
+
+## Installation
+
+Requires Python 3.10 or newer and compatible versions of the listed dependencies.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/FaresGit189/cloud-resource-optimization.git
+cd cloud-resource-optimization
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Reproducing the Experiments
+
+Run the baseline optimization:
+
+```bash
+python experiments/run_experiments.py
+```
+
+Validate against SciPy:
+
+```bash
+python experiments/validate_optimizer.py
+```
+
+Compare CPU capacities:
+
+```bash
+python experiments/compare_workloads.py
+```
+
+Compare application priorities:
+
+```bash
+python experiments/compare_priorities.py
+```
+
+Run automated tests:
+
+```bash
+python -m pytest -v
+```
+
+## Research Report
+
+The full mathematical formulation, experimental methodology, results, discussion and limitations are available in:
+
+[Research Report](reports/research_report.md)
+
+## Limitations and Future Work
+
+The current study uses synthetic, deterministic workloads and a single shared CPU resource constraint.
+
+Potential extensions include:
+
+- Dynamic resource demand
+- Larger application populations
+- Multiple resource constraints
+- Distributed optimization
+- Computational performance benchmarking
+
+## License
+
+MIT License.
+```
+
+### 3. Commit your changes
+
+Commit message:
+
+`docs: finalize research-oriented README with reproducibility instructions`
+
+### 4. Verify
+
+After committing, open your repository's main page and check that the README displays all three graphs correctly.
+
+**Once that's done, tell me.** Our next step will be a final technical review to identify any weaknesses before we consider the project complete.
