@@ -278,6 +278,52 @@ However, each application count was evaluated using only one randomly generated 
 Further experiments across multiple independent workloads, larger application counts and additional computing environments would be necessary to establish more reliable scalability conclusions.
 
 
+### 5.7 Robust Scalability Evaluation
+
+To evaluate whether the scalability trends observed in Section 5.6 generalize across different workloads, an additional experiment was conducted using multiple independently generated synthetic cloud allocation scenarios.
+
+#### Experimental Design
+
+Five problem sizes were evaluated: 5, 10, 25, 50 and 100 applications.
+
+For each problem size, 10 independent workloads were generated using a fixed random seed (2026). Application demands were sampled as integers between 15 and 34 CPU units, and priority weights were sampled between 1 and 4.
+
+Available CPU capacity was fixed at 80% of aggregate demand.
+
+Each workload was solved three times using PGD and three times using SLSQP, producing 300 timed optimization runs.
+
+Both algorithms started from zero allocation. Median runtime was first calculated within each workload and then across workloads of the same size.
+
+#### Results
+
+| Applications | PGD median (ms) | SLSQP median (ms) | SLSQP speed advantage |
+|---|---:|---:|---:|
+| 5 | 13.712 | 1.627 | 8.43× |
+| 10 | 21.103 | 2.390 | 8.83× |
+| 25 | 30.986 | 4.938 | 6.27× |
+| 50 | 30.784 | 8.394 | 3.67× |
+| 100 | 32.566 | 24.610 | 1.32× |
+
+![Robust scalability comparison](../results/robust_scalability.png)
+
+*Figure 6. Median execution times across independent workloads. Shaded bands represent the 25th–75th percentile range of workload-level median runtimes.*
+
+SLSQP achieved lower median execution times at every evaluated problem size. However, its relative runtime advantage narrowed considerably as the number of applications increased.
+
+At five applications, SLSQP was approximately 8.43 times faster. At 100 applications, this advantage decreased to approximately 1.32 times.
+
+#### Solution Quality and Constraint Satisfaction
+
+The maximum absolute objective difference between PGD and SLSQP across all tested workloads was approximately \(1.19 \times 10^{-6}\).
+
+The largest observed constraint violation was approximately \(1.36 \times 10^{-12}\), indicating that both methods satisfied the allocation constraints within numerical tolerance.
+
+These results provide evidence that both algorithms can reliably solve the evaluated synthetic allocation problems.
+
+#### Interpretation
+
+The experiment strengthens the initial scalability
+
 ## 6. Limitations
 
 The current study uses a simplified static allocation model with five applications and a single CPU resource constraint.
