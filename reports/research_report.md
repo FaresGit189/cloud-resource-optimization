@@ -194,6 +194,54 @@ This agreement supports the numerical correctness of the implementation for the 
 However, it does not establish that PGD is computationally faster than SLSQP, because execution-time benchmarks have not yet been performed.
 
 
+### 5.5 Algorithm Performance Comparison
+
+A numerical benchmark compared projected gradient descent (PGD) with SciPy's Sequential Least Squares Programming (SLSQP) solver across seven CPU capacity scenarios.
+
+Each method was executed 30 times per scenario. Median execution time was used to summarize computational performance.
+
+#### Execution Time and Convergence
+
+| CPU capacity | PGD runtime (ms) | SLSQP runtime (ms) | PGD iterations | SLSQP iterations |
+|---|---:|---:|---:|---:|
+| 120 | 0.991 | 0.207 | 93 | 1 |
+| 110 | 29.985 | 1.204 | 82 | 11 |
+| 100 | 28.397 | 1.105 | 82 | 11 |
+| 90 | 28.414 | 1.082 | 82 | 11 |
+| 80 | 28.779 | 1.058 | 82 | 11 |
+| 60 | 29.054 | 1.055 | 82 | 11 |
+| 40 | 30.022 | 1.106 | 82 | 11 |
+
+![Algorithm runtime comparison](../results/algorithm_runtime.png)
+
+*Figure 4. Median execution time of PGD and SLSQP across seven CPU capacity scenarios, based on 30 repeated runs per method.*
+
+SLSQP achieved lower execution times in all tested scenarios. At the baseline capacity of 100 units, SLSQP was approximately 25.7 times faster than PGD.
+
+SLSQP also required fewer reported solver iterations. However, iteration counts are not directly comparable because the algorithms use different update procedures and stopping criteria.
+
+#### Solution Quality
+
+Both algorithms achieved nearly identical objective values across all seven scenarios.
+
+The largest observed absolute objective difference was approximately \(4.55 \times 10^{-13}\), indicating close numerical agreement.
+
+#### Constraint Satisfaction
+
+Both algorithms produced allocations satisfying the resource constraints within numerical tolerance.
+
+PGD exhibited zero measured constraint violation across all tested scenarios. The largest reported SLSQP violation was approximately \(2.84 \times 10^{-14}\), which is negligible relative to the problem scale.
+
+#### Interpretation
+
+The benchmark demonstrates that both optimization methods provide accurate and feasible solutions for the evaluated allocation problems, while SLSQP achieves substantially lower execution times in this implementation.
+
+The performance difference should not be interpreted as universal algorithmic superiority. The benchmark uses only five decision variables, deterministic workloads, and implementation-specific numerical routines.
+
+Furthermore, the SLSQP implementation starts from a feasible demand-based allocation, whereas PGD starts from zero allocation. This difference in initialization may affect the observed runtime and iteration counts.
+
+Additional experiments with matched initialization, larger problem sizes, and repeated benchmark sessions would be necessary for a stronger comparison of computational efficiency.
+
 
 ## 6. Limitations
 
