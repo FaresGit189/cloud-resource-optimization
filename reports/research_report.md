@@ -155,6 +155,46 @@ Increasing an application's priority reduces its allocation shortfall, demonstra
 *Figure 3. CPU allocation across four application priority scenarios.*
 
 
+### 5.4 Discussion and Interpretation
+
+**Effect of resource scarcity**
+
+The experiments demonstrate that reducing CPU capacity increases the optimal weighted allocation shortfall. At full capacity (120 units), all applications receive their requested resources and the objective is zero.
+
+At 100 units of capacity, the optimal objective increases to 120. At 40 units, it reaches 1920.
+
+This behavior is consistent with the mathematical formulation: reducing available capacity restricts the feasible allocation region, preventing the optimizer from satisfying all application demands.
+
+For the baseline demand and priority configuration, the observed optimal objective follows a quadratic relationship over the tested capacity range:
+
+\[
+f^*(C)=0.3(120-C)^2
+\]
+
+This relationship is consistent with the optimal allocation conditions for the tested scenarios. It should not be assumed to hold for arbitrary demand vectors, priority weights or capacity ranges.
+
+**Effect of application priorities**
+
+The priority experiments demonstrate that changing application weights influences how CPU resources are distributed.
+
+When Application 1 receives a priority weight of 10, its allocation increases to approximately 29.512 CPU units, approaching its requested 30 units.
+
+Similarly, increasing Application 5's weight to 10 raises its allocation to approximately 19.512 units against a demand of 20.
+
+These results illustrate how weighted optimization can prioritize important workloads while maintaining the shared capacity constraint.
+
+**Agreement between optimization methods**
+
+Projected gradient descent and SciPy SLSQP achieved matching objective values to four decimal places across all tested capacity scenarios.
+
+For the baseline configuration, the Euclidean distance between the two computed allocation vectors was approximately \(2.57 \times 10^{-7}\).
+
+This agreement supports the numerical correctness of the implementation for the evaluated scenarios.
+
+However, it does not establish that PGD is computationally faster than SLSQP, because execution-time benchmarks have not yet been performed.
+
+
+
 ## 6. Limitations
 
 The current study uses a simplified static allocation model with five applications and a single CPU resource constraint.
