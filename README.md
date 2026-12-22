@@ -141,6 +141,22 @@ Run automated tests:
 python -m pytest -v
 ```
 
+## Additional Experiments
+
+The project also includes algorithm benchmarking and scalability analysis:
+
+```bash
+python experiments/benchmark_algorithms.py
+python experiments/compare_scalability.py
+python experiments/robust_scalability.py
+```
+
+The robust scalability experiment evaluates 5, 10, 25, 50 and 100 applications using 10 independently generated workloads per size, with 3 timed repetitions per workload.
+
+The raw measurements and summary statistics are available in `results/`.
+
+![Robust scalability comparison](results/robust_scalability.png)
+
 ## Research Report
 
 The full mathematical formulation, experimental methodology, results, discussion and limitations are available in:
@@ -162,16 +178,3 @@ Potential extensions include:
 ## License
 
 MIT License.
-```
-
-### 3. Commit your changes
-
-Commit message:
-
-`docs: finalize research-oriented README with reproducibility instructions`
-
-### 4. Verify
-
-After committing, open your repository's main page and check that the README displays all three graphs correctly.
-
-**Once that's done, tell me.** Our next step will be a final technical review to identify any weaknesses before we consider the project complete.

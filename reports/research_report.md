@@ -191,7 +191,7 @@ For the baseline configuration, the Euclidean distance between the two computed 
 
 This agreement supports the numerical correctness of the implementation for the evaluated scenarios.
 
-However, it does not establish that PGD is computationally faster than SLSQP, because execution-time benchmarks have not yet been performed.
+Numerical agreement alone does not establish computational efficiency; execution-time results are examined separately in Section 5.5.
 
 
 ### 5.5 Algorithm Performance Comparison
@@ -218,7 +218,7 @@ Each method was executed 30 times per scenario. Median execution time was used t
 
 *Figure 4. Median execution time of PGD and SLSQP across seven CPU capacity scenarios, based on 30 repeated runs per method.*
 
-SLSQP achieved lower execution times in all tested scenarios. At the baseline capacity of 100 units, SLSQP was approximately 25.7 times faster than PGD.
+SLSQP achieved lower execution times in all tested scenarios. At the baseline capacity of 100 units, SLSQP was approximately 17.5 times faster than PGD.
 
 SLSQP also required fewer reported solver iterations. However, iteration counts are not directly comparable because the algorithms use different update procedures and stopping criteria.
 
@@ -240,7 +240,7 @@ The benchmark demonstrates that both optimization methods provide accurate and f
 
 The performance difference should not be interpreted as universal algorithmic superiority. The benchmark uses only five decision variables, deterministic workloads, and implementation-specific numerical routines.
 
-Furthermore, the SLSQP implementation starts from a feasible demand-based allocation, whereas PGD starts from zero allocation. This difference in initialization may affect the observed runtime and iteration counts.
+Both methods were initialized from zero allocation in the benchmark. The observed runtime differences therefore cannot be attributed to different initial allocation vectors.
 
 Additional experiments with matched initialization, larger problem sizes, and repeated benchmark sessions would be necessary for a stronger comparison of computational efficiency.
 
