@@ -55,23 +55,36 @@ def solve_pgd(capacity, lr=0.1, max_iter=2000):
     return x, max_iter
 
 
+
 def solve_scipy(capacity):
+    # Scale the objective to improve numerical conditioning.
+    def scaled_objective(x):
+        return objective(x) / 1000.0
+
+    def scaled_gradient(x):
+        return 2 * WEIGHTS * (x - DEMAND) / 1000.0
+
     result = minimize(
-        objective,
-        x0=np.minimum(DEMAND, capacity / len(DEMAND)),
+        scaled_objective,
+        x0=project(DEMAND, capacity),
+        jac=scaled_gradient,
         method="SLSQP",
         bounds=[(0, float(d)) for d in DEMAND],
         constraints=[{
             "type": "ineq",
-            "fun": lambda x: capacity - np.sum(x)
+            "fun": lambda x: capacity - np.sum(x),
+            "jac": lambda x: -np.ones_like(x),
         }],
-        options={"ftol": 1e-12, "maxiter": 2000},
+        options={"ftol": 1e-10, "maxiter": 2000},
     )
 
     if not result.success:
-        raise RuntimeError(result.message)
+        raise RuntimeError(
+            f"Capacity {capacity}: {result.message}"
+        )
 
     return result.x
+
 
 
 def main():
