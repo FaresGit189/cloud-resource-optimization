@@ -245,6 +245,39 @@ Furthermore, the SLSQP implementation starts from a feasible demand-based alloca
 Additional experiments with matched initialization, larger problem sizes, and repeated benchmark sessions would be necessary for a stronger comparison of computational efficiency.
 
 
+### 5.6 Scalability Analysis
+
+An additional experiment investigated how projected gradient descent (PGD) and Sequential Least Squares Programming (SLSQP) perform as the number of competing cloud applications increases.
+
+Five problem sizes were evaluated: 5, 10, 25, 50 and 100 applications. Synthetic application demands and priority weights were generated using a fixed random seed of 42. Available CPU capacity was fixed at 80% of aggregate demand.
+
+Each optimization method was executed 10 times per problem size, with median execution time reported.
+
+| Applications | PGD runtime (ms) | SLSQP runtime (ms) | PGD iterations | SLSQP iterations |
+|---|---:|---:|---:|---:|
+| 5 | 16.201 | 1.251 | 75 | 26 |
+| 10 | 21.049 | 3.150 | 65 | 45 |
+| 25 | 38.344 | 7.190 | 76 | 60 |
+| 50 | 30.728 | 9.319 | 79 | 61 |
+| 100 | 29.823 | 25.655 | 80 | 62 |
+
+![Scalability comparison](../results/scalability_comparison.png)
+
+*Figure 5. Median execution time of PGD and SLSQP across increasing application counts.*
+
+SLSQP achieved lower execution times across all evaluated problem sizes. However, its relative performance advantage decreased as the number of applications increased.
+
+At five applications, SLSQP was approximately 13 times faster than PGD. At 100 applications, the difference decreased to approximately 1.16 times.
+
+The algorithms also produced closely matching objective values. The largest absolute objective difference observed was approximately \(2.51 \times 10^{-6}\), and both algorithms satisfied the allocation constraints within the specified numerical tolerances.
+
+These findings suggest that the relative computational performance of the two methods may depend on problem size.
+
+However, each application count was evaluated using only one randomly generated workload. Therefore, the experiment does not establish general scaling laws or demonstrate that PGD will outperform SLSQP at larger sizes.
+
+Further experiments across multiple independent workloads, larger application counts and additional computing environments would be necessary to establish more reliable scalability conclusions.
+
+
 ## 6. Limitations
 
 The current study uses a simplified static allocation model with five applications and a single CPU resource constraint.
