@@ -110,6 +110,12 @@ The corresponding objective value is 120.
 
 Both PGD and SciPy produced matching allocations to the displayed precision.
 
+
+![PGD convergence](../results/pgd_convergence.png)
+
+*Figure 1. Convergence of projected gradient descent under baseline resource allocation conditions.*
+
+
 ### 5.2 Resource Scarcity
 
 | CPU capacity | Optimal objective |
@@ -126,6 +132,12 @@ The objective increases as CPU capacity decreases, reflecting progressively larg
 
 PGD and SciPy agreed to four decimal places across all seven scenarios.
 
+
+![CPU capacity comparison](../results/workload_comparison.png)
+
+*Figure 2. Optimal weighted allocation shortfall across seven CPU capacity scenarios, comparing PGD and SciPy SLSQP.*
+
+
 ### 5.3 Application Priorities
 
 | Scenario | Application 1 | Application 5 |
@@ -136,6 +148,12 @@ PGD and SciPy agreed to four decimal places across all seven scenarios.
 | Application 5 critical | 25.122 | 19.512 |
 
 Increasing an application's priority reduces its allocation shortfall, demonstrating that the optimizer responds to application-specific importance.
+
+
+![Application priority comparison](../results/priority_comparison.png)
+
+*Figure 3. CPU allocation across four application priority scenarios.*
+
 
 ## 6. Limitations
 
